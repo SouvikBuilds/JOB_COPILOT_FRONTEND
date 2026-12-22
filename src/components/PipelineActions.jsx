@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const PROGRESS = {
   fetch: 'Fetching jobs from company boards...',
@@ -63,6 +64,14 @@ export default function PipelineActions({ pipeline, waiting }) {
             className={`mt-4 border-t border-line pt-4 font-medium ${result.isError ? 'text-danger' : ''}`}
           >
             {result.text}
+            {result.needsResume && (
+              <>
+                {' '}
+                <Link to="/resume" className="underline">
+                  Upload resume
+                </Link>
+              </>
+            )}
           </p>
         )}
       </div>

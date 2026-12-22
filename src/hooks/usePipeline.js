@@ -19,7 +19,12 @@ export default function usePipeline() {
     try {
       setResult({ text: await action() })
     } catch (err) {
-      setResult({ isError: true, text: `Could not ${name} jobs: ${getErrorMessage(err)}` })
+      setResult({
+        isError: true,
+        // The score endpoint only answers 400 when no resume has been uploaded
+        needsResume: name === 'score' && err.response?.status === 400,
+        text: `Could not ${name} jobs: ${getErrorMessage(err)}`,
+      })
     } finally {
       setRunning(null)
       // Tells the Jobs page to reload its list. Even a failed run may have changed some jobs.

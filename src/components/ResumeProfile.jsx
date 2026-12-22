@@ -65,7 +65,7 @@ export default function ResumeProfile({ resume }) {
           <div className="space-y-6">
             {experience.map((item) => (
               <div key={item._id}>
-                <h4 className="font-semibold">{item.title}</h4>
+                <h4 className="font-semibold">{item.title || 'Untitled role'}</h4>
                 <p className="text-sm text-muted">
                   {[item.company, item.duration].filter(Boolean).join(' · ')}
                 </p>
@@ -81,7 +81,7 @@ export default function ResumeProfile({ resume }) {
           <div className="space-y-6">
             {projects.map((item) => (
               <div key={item._id}>
-                <h4 className="font-semibold">{item.name}</h4>
+                <h4 className="font-semibold">{item.name || 'Untitled project'}</h4>
                 <p className="text-sm text-muted">{item.techStack.join(', ')}</p>
                 <Bullets items={item.bullets} />
               </div>
@@ -95,7 +95,7 @@ export default function ResumeProfile({ resume }) {
           <ul className="space-y-3">
             {education.map((item) => (
               <li key={item._id}>
-                <p className="font-semibold">{item.degree}</p>
+                <p className="font-semibold">{item.degree || 'Degree not listed'}</p>
                 <p className="text-sm text-muted">
                   {[item.institute, item.year].filter(Boolean).join(' · ')}
                 </p>
